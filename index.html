@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>المقاومة الكهربائية وقانون أوم — درس تفاعلي</title>
+<title>المقاومة الكهربائية وقانون أوم · حضّرلي</title>
 <meta name="claude:search" content="كورس فيزياء تفاعلي للصف الثالث المتوسط عن المقاومة الكهربائية وقانون أوم والعوامل المؤثرة فيها وربط المقاومات والمصابيح والدائرة القصيرة وربط الخلايا. دروس متتابعة بموشن جرافيكس وتجارب دوائر متحركة وأسئلة واختبار نهائي. مصمم كلوحات رسم علمي على ورق مربعات بخطوط بنية وأحمر. Ohm's law interactive physics course.">
+<meta name="description" content="كورس تفاعلي لكتاب الفيزياء، الصف الثالث المتوسط: المقاومة الكهربائية وقانون أوم، مع تجارب متحركة وأسئلة واختبار. من صنع منصة حضّرلي.">
+<meta property="og:title" content="المقاومة الكهربائية وقانون أوم · حضّرلي">
+<meta property="og:description" content="كورس تفاعلي لكتاب الفيزياء، الصف الثالث المتوسط: المقاومة الكهربائية وقانون أوم، مع تجارب متحركة وأسئلة واختبار. من صنع منصة حضّرلي.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hadirli.github.io/physics-ohms-law/">
+<meta property="og:image" content="https://hadirli.github.io/physics-ohms-law/preview.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
@@ -27,6 +33,7 @@ button{font-family:inherit}
 /* bar */
 .bar{position:sticky;top:0;z-index:60;background:rgba(235,231,222,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--ink);height:54px}
 .bar-in{height:100%;padding:0 22px;display:flex;gap:18px;align-items:center;font:12.5px var(--f-mono);color:var(--muted)}
+.hb{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font:500 16px var(--f-ar)}.hb svg{width:24px;height:24px;flex:none}.hb:hover b{text-decoration:underline;text-underline-offset:5px}
 .brand{font:800 19px var(--f-lat);color:var(--ink);direction:ltr;letter-spacing:-.02em}
 .pbar{flex:1;height:4px;background:rgba(21,21,21,.12);position:relative;max-width:420px}
 .pbar i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--red);transition:width .8s var(--ease)}
@@ -459,6 +466,7 @@ tx:()=>{
   <span class="lbl red">Physics · الفيزياء</span>
   <h1 style="margin-top:18px">${'Resistance'.split('').map((c,i)=>`<span style="display:inline-block;animation:letter .9s var(--ease) both;animation-delay:${i*45}ms">${c}</span>`).join('')}</h1>
   <div class="sub">المقاومة الكهربائية وقانون أوم</div>
+  <a class="hb" href="https://hadirli.vercel.app" target="_blank" rel="noopener"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#1846c7"/><circle cx="13" cy="13" r="4.5" fill="#d4f03a"/></svg><span>صُنع بواسطة <b>منصة حضّرلي</b></span></a>
   <div class="meta">الثالث المتوسط · الفصل الثالث · البنود 8-3 ← 11-3 · ص 60–74 · ${L.length-2} درساً + اختبار</div>
   <p class="concept"><b>concept / الفكرة</b>كل موصل ${gl('res','يعيق')} مرور التيار الكهربائي بمقدارٍ ما. في هذا الكورس نقيس هذه الإعاقة، ونكتشف العوامل التي تغيّرها، ثم نتعلم كيف نربط المقاومات والمصابيح والخلايا لنتحكم بالتيار. كل صفحة من الكتاب صارت درساً فيه تجربة متحركة تشغّلها بيدك.</p>
   <div class="row" style="margin-top:20px"><button class="btn solid" data-go="1">ابدأ الكورس ←</button><button class="btn" data-go="${L.length-1}">اذهب للاختبار النهائي</button></div>
@@ -968,7 +976,7 @@ L.push({u:6,pg:'ص 60–74',en:'Final check',ar:'الاختبار النهائي
 tx:()=>`<div class="lg"><div class="tx">${B(H('Partial Details · الخلاصة')+`<ul class="sumlist">${SUMMARY.map(([l,t],i)=>`<li style="--i:${i}"><span class="lt">${l}</span><span>${t}</span></li>`).join('')}</ul><div class="row" style="margin-top:12px"><button class="btn solid" id="copy">انسخ ملخص الدراسة</button><span class="msg" id="copym"></span></div>`)}</div>
  <div class="tx" style="border:0">${B(H('نتيجتك')+`<div class="reads" style="border:1px solid var(--rule)"><div><span class="k">الاختبار النهائي</span><span class="v" id="fsc">0 / 6</span></div><div><span class="k">كل أسئلة الكورس</span><span class="v" id="asc">0</span></div></div><p id="fmsg" style="margin-top:12px"></p>`)}</div></div>
  ${['f1','f2','f3','f4','f5','f6'].map(quiz).join('')}
- <footer class="note" style="border-top:1px solid var(--ink);padding:20px 34px;font:13px/2 var(--f-ar)"><b>المصدر:</b> كتاب الفيزياء للصف الثالث المتوسط — الفصل الثالث، البنود 8-3 إلى 11-3 (الصفحات 60–74). النصوص والأنشطة والأدوات والخطوات والاستنتاجات والأمثلة والمسائل مأخوذة من الكتاب.<br><b>أُضيف لهذا الكورس (ليس من الكتاب):</b> إعادة رسم الأشكال وتحريكها، والقيم العددية في التجارب التفاعلية (مذكورة تحت كل تجربة)، وأسئلة التحقق والاختبار النهائي، وتمرين التصنيف، ومثلث قانون أوم، والمختبر الحر، وتعريفات المصطلحات المنبثقة، وشريط التيار الممكن في توازي الخلايا.<br><b>أُعدّ لـ:</b> [اسم المدرّس / المدرسة]</footer>`,
+ <footer class="note" style="border-top:1px solid var(--ink);padding:20px 34px;font:13px/2 var(--f-ar)"><b>المصدر:</b> كتاب الفيزياء للصف الثالث المتوسط — الفصل الثالث، البنود 8-3 إلى 11-3 (الصفحات 60–74). النصوص والأنشطة والأدوات والخطوات والاستنتاجات والأمثلة والمسائل مأخوذة من الكتاب.<br><b>أُضيف لهذا الكورس (ليس من الكتاب):</b> إعادة رسم الأشكال وتحريكها، والقيم العددية في التجارب التفاعلية (مذكورة تحت كل تجربة)، وأسئلة التحقق والاختبار النهائي، وتمرين التصنيف، ومثلث قانون أوم، والمختبر الحر، وتعريفات المصطلحات المنبثقة، وشريط التيار الممكن في توازي الخلايا.<br><a class="hb" href="https://hadirli.vercel.app" target="_blank" rel="noopener"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#1846c7"/><circle cx="13" cy="13" r="4.5" fill="#d4f03a"/></svg><span>صُنع بواسطة <b>منصة حضّرلي</b></span></a></footer>`,
 init(){$('#copy').addEventListener('click',()=>{const t='ملخص: المقاومة الكهربائية وقانون أوم\n'+SUMMARY.map(([l,x])=>l+' '+x.replace(/<[^>]+>/g,'')).join('\n');const m=$('#copym');
  const done=()=>{m.className='msg ok';m.textContent='تم النسخ.'};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{m.className='msg no';m.textContent='تعذّر النسخ، حدّد النص وانسخه يدوياً.'});else{m.textContent='حدّد النص وانسخه يدوياً.'}});finalScore()}
 });
